@@ -54,7 +54,7 @@ footer a:hover{color:var(--acid-b)}
   <header>
     <span class="badge">Laboratorios Zorion</span>
     <h1>Privacy Policy</h1>
-    <p class="updated">LAST UPDATED: 9 DECEMBER 2026 &middot; APPLIES TO: ACID CAM FOR ANDROID</p>
+    <p class="updated">LAST UPDATED: 11 DECEMBER 2026 &middot; APPLIES TO: ACID CAM FOR ANDROID</p>
   </header>
 
   <div class="summary">
@@ -71,14 +71,20 @@ footer a:hover{color:var(--acid-b)}
     <li>It does not collect your location, and it does not request location permission.</li>
     <li>It does not include analytics, crash-reporting or advertising libraries.</li>
     <li>It does not upload your photos, videos or camera frames anywhere.</li>
-    <li>It does not read your existing gallery. The app only writes the files it creates.</li>
+    <li>It does not browse, import or upload your existing gallery. It shows and manages only the files it has created itself.</li>
   </ul>
 
   <h2>Permissions the app requests, and why</h2>
+  <p>The published app declares eleven Android permissions. Three are requested by Acid Cam itself; the rest are added automatically by the standard libraries it is built on. All eleven are listed here, with nothing left out.</p>
   <ul>
-    <li><strong>Camera.</strong> To show the live preview and to capture photos and video. Frames go from the camera to the on-device processing engine and then to the screen or to the file you asked for. They are not sent anywhere else.</li>
-    <li><strong>Microphone.</strong> Only while you are recording a video with audio enabled. The audio is written into that video file. Nothing is recorded outside an active recording, and no audio is transmitted.</li>
+    <li><strong>Camera</strong> (<code>CAMERA</code>). To show the live preview and to capture photos and video. Frames go from the camera to the on-device processing engine and then to the screen or to the file you asked for. They are not sent anywhere else.</li>
+    <li><strong>Microphone</strong> (<code>RECORD_AUDIO</code>). Only while you are recording a video with audio enabled. The audio is written into that video file. Nothing is recorded outside an active recording, and no audio is transmitted.</li>
     <li><strong>In-app purchases</strong> (<code>com.android.vending.BILLING</code>). To let you unlock Premium through Google Play.</li>
+    <li><strong>Storage</strong> (<code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>). Declared so that captures can be written to your gallery on older Android versions. On Android 13 and later these permissions no longer grant access to your media at all, and the app does not browse your existing files on any version.</li>
+    <li><strong>Network</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>). Declared by the Google Play Billing library so that a purchase can reach Google Play. Acid Cam opens no connection of its own: the camera, the engine, the stabilizer and the gallery all run with the phone in airplane mode.</li>
+    <li><strong>Screen and audio handling</strong> (<code>WAKE_LOCK</code>, <code>MODIFY_AUDIO_SETTINGS</code>). To keep the device awake while a recording is in progress and to configure the audio input for it.</li>
+    <li><strong>Licence check</strong> (<code>com.android.vending.CHECK_LICENSE</code>). Declared by the Google Play Billing library. It is not used to profile you.</li>
+    <li><strong>Internal events</strong> (<code>com.zorion.acidcam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>). Generated automatically by Android so the app can receive its own internal events. It is private to the app and grants nothing to anyone else.</li>
   </ul>
   <p>Acid Cam also reads the accelerometer and gyroscope to run the stabilizer. On Android these sensors require no permission. Their readings are used for the current frame and discarded; they are never stored or transmitted.</p>
 
